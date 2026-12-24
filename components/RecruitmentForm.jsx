@@ -116,7 +116,7 @@ export default function RecruitmentForm({ positions, user }) {
           ))}
         </select>
         {selectedPosition?.description && (
-          <p className="mt-4 text-sm text-gray-400 leading-relaxed">
+          <p className="mt-4 whitespace-pre-line text-sm text-gray-400 leading-relaxed">
             {selectedPosition.description}
           </p>
         )}
@@ -164,7 +164,7 @@ export default function RecruitmentForm({ positions, user }) {
                 </div>
               )}
               <div className="space-y-2">
-                <label className="block text-sm text-gray-300 font-medium">
+                <label className="block whitespace-pre-line text-sm text-gray-300 font-medium leading-relaxed">
                   {q.questionText}
                 </label>
                 {q.fieldType === "small text" && (
