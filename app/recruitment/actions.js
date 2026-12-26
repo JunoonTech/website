@@ -21,32 +21,35 @@ export async function submitApplication(formData) {
         question: q.text,
       };
 
-      const value = formData.get(q.text);
+      const value = formData.get(q.fieldName || q.text);
 
       if (q.type === "image upload") {
-        if (value && value instanceof File && value.size > 0) {
-          try {
-            const asset = await writeClient.assets.upload("image", value, {
-              filename: value.name,
-              contentType: value.type,
-            });
+        if (!(value && value instanceof File && value.size > 0)) {
+          throw new Error(
+            `Image upload missing for "${q.text.slice(0, 60)}". Please re-select the image and try again.`,
+          );
+        }
+        try {
+          const asset = await writeClient.assets.upload("image", value, {
+            filename: value.name,
+            contentType: value.type,
+          });
 
-            fieldData.imageAnswer = {
-              _type: "image",
-              asset: {
-                _type: "reference",
-                _ref: asset._id,
-              },
-            };
-          } catch (uploadError) {
-            console.error(
-              `Image upload failed for question: ${q.text}`,
-              uploadError,
-            );
-            throw new Error(
-              `Failed to upload image for "${q.text}". Please try a smaller file.`,
-            );
-          }
+          fieldData.imageAnswer = {
+            _type: "image",
+            asset: {
+              _type: "reference",
+              _ref: asset._id,
+            },
+          };
+        } catch (uploadError) {
+          console.error(
+            `Image upload failed for question: ${q.text}`,
+            uploadError,
+          );
+          throw new Error(
+            `Failed to upload image for "${q.text.slice(0, 60)}". Please try a smaller file.`,
+          );
         }
       } else {
         fieldData.textAnswer = value?.toString() || "";

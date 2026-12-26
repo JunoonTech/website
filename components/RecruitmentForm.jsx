@@ -17,14 +17,15 @@ export default function RecruitmentForm({ positions, user }) {
     setErrorMessage("");
 
     const formData = new FormData(e.target);
-    const questionKeys = selectedPosition.customQuestions.map((q) => ({
+    const questionKeys = selectedPosition.customQuestions.map((q, index) => ({
+      fieldName: `q_${index}`,
       text: q.questionText,
       type: q.fieldType,
     }));
 
     for (const q of questionKeys) {
       if (q.type === "image upload") {
-        const file = formData.get(q.text);
+        const file = formData.get(q.fieldName);
         if (file && file instanceof File && file.size > MAX_FILE_SIZE) {
           setStatus("error");
           setErrorMessage(
@@ -169,7 +170,7 @@ export default function RecruitmentForm({ positions, user }) {
                 </label>
                 {q.fieldType === "small text" && (
                   <input
-                    name={q.questionText}
+                    name={`q_${index}`}
                     type="text"
                     className="w-full bg-darkest border border-white/10 rounded-lg px-4 py-3 text-white outline-none focus:border-neon-green transition-all"
                     required
@@ -177,7 +178,7 @@ export default function RecruitmentForm({ positions, user }) {
                 )}
                 {q.fieldType === "large text" && (
                   <textarea
-                    name={q.questionText}
+                    name={`q_${index}`}
                     className="w-full bg-darkest border border-white/10 rounded-lg px-4 py-3 text-white h-32 outline-none focus:border-neon-green transition-all resize-none"
                     required
                   ></textarea>
@@ -185,7 +186,7 @@ export default function RecruitmentForm({ positions, user }) {
                 {q.fieldType === "image upload" && (
                   <div className="group relative">
                     <input
-                      name={q.questionText}
+                      name={`q_${index}`}
                       type="file"
                       accept="image/*"
                       className="w-full cursor-pointer text-sm text-gray-400 file:mr-4 file:rounded-full file:border-0 file:bg-neon-green/10 file:px-4 file:py-2 file:text-xs file:font-bold file:text-neon-green hover:file:bg-neon-green hover:file:text-darkest transition-all"
